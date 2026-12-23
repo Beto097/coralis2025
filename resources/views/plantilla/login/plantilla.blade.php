@@ -9,9 +9,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         
-		<!-- Favicon -->
-		<link rel="shortcut icon" href="{{asset('favicon.ico')}}">
-		<link rel="icon" href="{{asset('favicon.ico')}}" type="image/x-icon">
+		@include('plantilla.favicon_sucursal')
 		
 		<!-- vector map CSS -->
 		<link href="{{asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>
@@ -20,6 +18,24 @@
 		
 		<!-- Custom CSS -->
 		<link href="{{asset('dist/css/style.css')}}" rel="stylesheet" type="text/css">
+		@php
+			$__temaLogin = \App\Models\ConfiguracionSucursal::obtener();
+			$__loginLogoApp = \App\Models\ConfiguracionSucursal::urlPublica('logo_app');
+			$__loginLogoIcono = \App\Models\ConfiguracionSucursal::esPersonalizado('logo_icono', $__temaLogin)
+				? \App\Models\ConfiguracionSucursal::urlPublica('logo_icono')
+				: asset('img/logo3.png');
+		@endphp
+		<style>
+			.btn.btn-primary {
+				background: {{ $__temaLogin->color_primario }};
+				border-color: {{ $__temaLogin->color_primario }};
+			}
+			.btn.btn-primary:hover,
+			.btn.btn-primary:focus {
+				background: {{ $__temaLogin->color_primario_hover }};
+				border-color: {{ $__temaLogin->color_primario_hover }};
+			}
+		</style>
 	</head>
 	<body>
 		<!--Preloader-->
@@ -31,9 +47,9 @@
 		<div class="wrapper pa-0">
 			<header class="sp-header">
 				<div class="sp-logo-wrap pull-left">
-					<a href="{{route('index')}}">
-                        <img class="brand-img" src="{{asset('img/logo3.png')}}" width="7%" alt="brand"/>
-                        <img class="brand-img" src="{{asset('img/logo11.png')}}" width="20%" alt="brand"/>
+					<a href="{{route('index')}}" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none;">
+                        <img class="brand-img" src="{{ $__loginLogoIcono }}" style="max-height: 52px; max-width: 56px; width: auto; height: auto; object-fit: contain;" alt="brand"/>
+                        <img class="brand-img" src="{{ $__loginLogoApp }}" style="max-height: 52px; max-width: 210px; width: auto; height: auto; object-fit: contain;" alt="logo"/>
                     </a>
 				</div>
 				<div class="form-group mb-0 pull-right">

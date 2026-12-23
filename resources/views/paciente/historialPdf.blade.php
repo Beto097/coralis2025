@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Historial Clínico - {{ $paciente->nombre_paciente }} {{ $paciente->apellido_paciente }}</title>
+    @php
+        $__temaPdf = $temaSucursal ?? \App\Models\ConfiguracionSucursal::obtener();
+        $__pdfPrimario = $__temaPdf->color_primario ?? '#01a9ac';
+        $__pdfOscuro = $__temaPdf->color_primario_hover ?? '#006f72';
+    @endphp
     <style>
         @page {
             size: letter portrait;
@@ -20,7 +25,7 @@
 
         .doc-header {
             width: 100%;
-            border-bottom: 2.5px solid #01a9ac;
+            border-bottom: 2.5px solid {{ $__pdfPrimario }};
             padding-bottom: 8px;
             margin-bottom: 12px;
         }
@@ -37,7 +42,7 @@
         .clinic-name {
             font-size: 13px;
             font-weight: bold;
-            color: #01a9ac;
+            color: {{ $__pdfPrimario }};
             margin: 0 0 2px 0;
         }
 
@@ -68,7 +73,7 @@
         .section-title {
             background-color: #eef6f6;
             border-bottom: 1px solid #cfd8dc;
-            color: #006f72;
+            color: {{ $__pdfOscuro }};
             font-size: 9.5px;
             font-weight: bold;
             text-transform: uppercase;
@@ -111,7 +116,7 @@
             font-weight: bold;
             color: #1f2d3d;
             text-transform: uppercase;
-            border-left: 4px solid #01a9ac;
+            border-left: 4px solid {{ $__pdfPrimario }};
             padding: 3px 8px;
             margin: 12px 0 8px 0;
             background-color: #f7fafb;
@@ -126,7 +131,7 @@
         .consulta-header {
             width: 100%;
             border-collapse: collapse;
-            background-color: #01a9ac;
+            background-color: {{ $__pdfPrimario }};
             color: #ffffff;
             page-break-after: avoid;
         }
@@ -144,7 +149,7 @@
 
         .badge-estado {
             background-color: #ffffff;
-            color: #006f72;
+            color: {{ $__pdfOscuro }};
             font-weight: bold;
             font-size: 7.8px;
             padding: 1px 5px;

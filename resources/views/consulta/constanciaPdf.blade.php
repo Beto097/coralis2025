@@ -24,7 +24,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-image: url('img/constancia.png');
+      background-image: url('{{ \App\Models\ConfiguracionSucursal::rutaPublica('papeleria_constancia', $consulta->sucursal_id ?? null) }}');
       background-size:100%; 
       background-repeat: no-repeat;
       background-position: center center;

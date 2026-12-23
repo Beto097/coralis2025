@@ -52,9 +52,9 @@
       margin: 0;
       padding: 0;
       @if(isset($tipo) && $tipo === 'estudio')
-        background-image: url('{{ public_path('img/MembreteOrdenEst.png') }}');
+        background-image: url('{{ \App\Models\ConfiguracionSucursal::rutaPublica('papeleria_orden_estudio', $consulta->sucursal_id ?? null) }}');
       @else
-        background-image: url('{{ public_path('img/MembreteOrdenLab.png') }}');
+        background-image: url('{{ \App\Models\ConfiguracionSucursal::rutaPublica('papeleria_orden_lab', $consulta->sucursal_id ?? null) }}');
       @endif
       background-size: 50% auto; /* Ajustar imagen a todo el ancho */
       background-repeat: no-repeat;

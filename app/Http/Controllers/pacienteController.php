@@ -11,6 +11,7 @@ use App\Models\consulta;
 use App\Models\certificado;
 use App\Models\constancia;
 use App\Models\orden;
+use App\Models\ConfiguracionSucursal;
 use App\Models\rol;
 use App\Models\User;
 use Carbon\Carbon;
@@ -279,7 +280,9 @@ class pacienteController extends Controller
                 ? orden::whereIn('consulta_id', $consultaIds)->get()->keyBy('consulta_id')
                 : collect();
 
-            $logoFile = public_path('img/logo11.png');
+            $sucursalId = Auth::user()->sucursal_id ?? optional($consultas->first())->sucursal_id;
+            $temaSucursal = ConfiguracionSucursal::obtener($sucursalId);
+            $logoFile = ConfiguracionSucursal::rutaPublica('logo_papeleria', $sucursalId);
             $logoPath = File::exists($logoFile) ? $logoFile : null;
 
             $pdf = \PDF::loadView('paciente.historialPdf', [
@@ -289,6 +292,7 @@ class pacienteController extends Controller
                 'constancias' => $constancias,
                 'ordenes' => $ordenes,
                 'logoPath' => $logoPath,
+                'temaSucursal' => $temaSucursal,
             ])->setPaper('letter', 'portrait');
 
             $identificacion = preg_replace('/[^A-Za-z0-9_-]/', '_', (string) $paciente->identificacion_paciente);

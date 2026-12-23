@@ -7,6 +7,7 @@ use App\Http\Controllers\usuarioController;
 use App\Http\Controllers\pantallaController;
 use App\Http\Controllers\rolController;
 use App\Http\Controllers\sucursalController;
+use App\Http\Controllers\ConfiguracionSucursalController;
 use App\Http\Controllers\pacienteController;
 use App\Http\Controllers\medicoController;
 use App\Http\Controllers\consultaController;
@@ -71,6 +72,11 @@ Route::post("/sucursal/actualizar", [sucursalController::class, 'actualizar'])->
 Route::post("/sucursal/save", [sucursalController::class, 'save'])->name("sucursal.save");
 Route::get("/sucursal/desbloquear/{id}", [sucursalController::class, 'desbloquear'])->name("sucursal.desbloquear");
 Route::get("/sucursal/delete/{id}", [sucursalController::class, 'delete'])->name("sucursal.delete");
+Route::get("/sucursal/personalizacion", [ConfiguracionSucursalController::class, 'index'])->name("sucursal.personalizacion");
+Route::get("/sucursal/personalizacion/{id}", [ConfiguracionSucursalController::class, 'index'])->name("sucursal.personalizacion.edit");
+Route::post("/sucursal/personalizacion/{id}", [ConfiguracionSucursalController::class, 'save'])->name("sucursal.personalizacion.save");
+Route::post("/sucursal/personalizacion/{id}/restaurar-logo", [ConfiguracionSucursalController::class, 'restaurarLogo'])->name("sucursal.personalizacion.restaurarLogo");
+Route::post("/sucursal/personalizacion/{id}/restaurar-colores", [ConfiguracionSucursalController::class, 'restaurarColores'])->name("sucursal.personalizacion.restaurarColores");
 
 /*Consultas*/
 Route::get("/consulta", [consultaController::class, 'index'])->name("consulta.index");

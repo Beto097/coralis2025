@@ -5,9 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>@yield('titulo')</title>
 
-	<!-- Favicon -->
-	<link rel="shortcut icon" href="{{asset('/favicon.ico')}}">
-	<link rel="icon" href="{{asset('/favicon.ico')}}" type="image/x-icon">
+	@include('plantilla.favicon_sucursal')
 
 	@yield('css')
 
@@ -25,6 +23,8 @@
 
 	<!-- Custom CSS -->
 	<link href="{{asset('dist/css/style.css')}}" rel="stylesheet"/>
+
+	@include('plantilla.tema_sucursal')
 
 </head>
 
