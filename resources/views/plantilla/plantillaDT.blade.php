@@ -6,15 +6,15 @@
 	<title>@yield('titulo')</title>
 	@yield('css')
 	
-	<!-- Favicon -->
-	<link rel="shortcut icon" href="{{asset('favicon.ico')}}">
-	<link rel="icon" href="{{asset('favicon.ico')}}" type="image/x-icon">
+	@include('plantilla.favicon_sucursal')
 
 	<!-- Data table CSS -->
 	<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
 	
 	<!-- Custom CSS -->
 	<link href="{{asset('dist/css/style.css')}}" rel="stylesheet" type="text/css">
+
+	@include('plantilla.tema_sucursal')
 	
 </head>
 <body>

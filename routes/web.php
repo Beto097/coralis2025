@@ -7,6 +7,7 @@ use App\Http\Controllers\usuarioController;
 use App\Http\Controllers\pantallaController;
 use App\Http\Controllers\rolController;
 use App\Http\Controllers\sucursalController;
+use App\Http\Controllers\ConfiguracionSucursalController;
 use App\Http\Controllers\pacienteController;
 use App\Http\Controllers\medicoController;
 use App\Http\Controllers\consultaController;
@@ -17,8 +18,8 @@ use App\Http\Controllers\constanciaController;
 use App\Http\Controllers\archivoController;
 use App\Http\Controllers\ordenController;
 use App\Http\Controllers\examenController;
-use App\Http\Controllers\EstudioController;
 use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\EstudioController;
 
 
 Route::get('/', [loginController::class, 'dashboard'])->name('index');
@@ -33,10 +34,6 @@ Route::put('/agenda/update-horario/{id}', [AgendaController::class, 'updateHorar
 Route::delete('/agenda/delete/{id}', [AgendaController::class, 'destroy']);
 
 
-
-
-
-
 //Pacientes
 Route::get("/paciente", [pacienteController::class, 'index'])->name("paciente.index");
 Route::get("/paciente/create", [pacienteController::class, 'create'])->name("paciente.create");
@@ -47,6 +44,7 @@ Route::get("/paciente/delete/{id}", [pacienteController::class, 'eliminar'])->na
 Route::get("/paciente/desbloquear/{id}", [pacienteController::class, 'desbloquear'])->name("paciente.desbloquear");
 Route::get("/paciente/verPassword/{id}", [pacienteController::class, 'verPassword'])->name("paciente.verPassword");
 Route::get("/paciente/historial/{id}", [pacienteController::class, 'verHistorial'])->name("paciente.verHistorial");
+Route::get("/paciente/historial/imprimir/{id}", [pacienteController::class, 'imprimirHistorial'])->name("paciente.imprimirHistorial");
 Route::get("/paciente/verArchivo/{id}", [pacienteController::class, 'verHistorial'])->name("paciente.verHistorial");
 Route::get("/paciente/buscar", [pacienteController::class, 'buscar'])->name("paciente.buscar");
 Route::post("/paciente/buscar", [pacienteController::class, 'search'])->name("paciente.search");
@@ -70,6 +68,11 @@ Route::post("/sucursal/actualizar", [sucursalController::class, 'actualizar'])->
 Route::post("/sucursal/save", [sucursalController::class, 'save'])->name("sucursal.save");
 Route::get("/sucursal/desbloquear/{id}", [sucursalController::class, 'desbloquear'])->name("sucursal.desbloquear");
 Route::get("/sucursal/delete/{id}", [sucursalController::class, 'delete'])->name("sucursal.delete");
+Route::get("/sucursal/personalizacion", [ConfiguracionSucursalController::class, 'index'])->name("sucursal.personalizacion");
+Route::get("/sucursal/personalizacion/{id}", [ConfiguracionSucursalController::class, 'index'])->name("sucursal.personalizacion.edit");
+Route::post("/sucursal/personalizacion/{id}", [ConfiguracionSucursalController::class, 'save'])->name("sucursal.personalizacion.save");
+Route::post("/sucursal/personalizacion/{id}/restaurar-logo", [ConfiguracionSucursalController::class, 'restaurarLogo'])->name("sucursal.personalizacion.restaurarLogo");
+Route::post("/sucursal/personalizacion/{id}/restaurar-colores", [ConfiguracionSucursalController::class, 'restaurarColores'])->name("sucursal.personalizacion.restaurarColores");
 
 /*Consultas*/
 Route::get("/consulta", [consultaController::class, 'index'])->name("consulta.index");

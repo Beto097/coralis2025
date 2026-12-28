@@ -8,9 +8,14 @@ use Illuminate\Support\Facades\DB;
 
 use App\Models\paciente;
 use App\Models\consulta;
+use App\Models\certificado;
+use App\Models\constancia;
+use App\Models\orden;
+use App\Models\ConfiguracionSucursal;
 use App\Models\rol;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\File;
 
 use Session;
 
@@ -241,6 +246,60 @@ class pacienteController extends Controller
        
 
         
+    }
+
+    public function imprimirHistorial($id)
+    {
+        if (!Auth::user()) {
+            Session::put('url', url()->current());
+            return redirect(route('login.index'));
+        }
+
+        if (Auth::user()->accesoRuta('/paciente/historia/clinica')) {
+            $paciente = paciente::find($id);
+
+            if (!$paciente) {
+                return redirect()->back()->withErrors(['danger' => "Paciente no encontrado."]);
+            }
+
+            $consultas = consulta::with(['doctor', 'recetas', 'estudios', 'referencia'])
+                ->where('paciente_id', $paciente->id)
+                ->whereIn('estado_consulta', ['TERMINADA', 'CERRADA'])
+                ->orderBy('fecha_consulta', 'desc')
+                ->orderBy('id', 'desc')
+                ->get();
+
+            $consultaIds = $consultas->pluck('id');
+            $certificados = $consultaIds->isNotEmpty()
+                ? certificado::whereIn('consulta_id', $consultaIds)->get()->keyBy('consulta_id')
+                : collect();
+            $constancias = $consultaIds->isNotEmpty()
+                ? constancia::whereIn('consulta_id', $consultaIds)->get()->keyBy('consulta_id')
+                : collect();
+            $ordenes = $consultaIds->isNotEmpty()
+                ? orden::whereIn('consulta_id', $consultaIds)->get()->keyBy('consulta_id')
+                : collect();
+
+            $sucursalId = Auth::user()->sucursal_id ?? optional($consultas->first())->sucursal_id;
+            $temaSucursal = ConfiguracionSucursal::obtener($sucursalId);
+            $logoFile = ConfiguracionSucursal::rutaPublica('logo_papeleria', $sucursalId);
+            $logoPath = File::exists($logoFile) ? $logoFile : null;
+
+            $pdf = \PDF::loadView('paciente.historialPdf', [
+                'paciente' => $paciente,
+                'consultas' => $consultas,
+                'certificados' => $certificados,
+                'constancias' => $constancias,
+                'ordenes' => $ordenes,
+                'logoPath' => $logoPath,
+                'temaSucursal' => $temaSucursal,
+            ])->setPaper('letter', 'portrait');
+
+            $identificacion = preg_replace('/[^A-Za-z0-9_-]/', '_', (string) $paciente->identificacion_paciente);
+            return $pdf->stream('Historial_' . $identificacion . '.pdf');
+        }
+
+        return redirect()->back()->withErrors(['danger' => "No tienes acceso a esta funcion."]);
     }
     public function ajaxBuscar(Request $request)
     {

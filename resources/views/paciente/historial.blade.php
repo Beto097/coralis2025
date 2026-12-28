@@ -19,20 +19,22 @@
           <div class="panel-heading">
               <div>
                 <div class="row">
-                  <div class="col-sm-10">
-                    <h6 class="panel-title txt-dark">{{$paciente->nombre_paciente}} {{$paciente->apellido_paciente}}</h6>   
+                  <div class="col-sm-7">
+                    <h6 class="panel-title txt-dark" style="margin-top: 8px;">{{$paciente->nombre_paciente}} {{$paciente->apellido_paciente}}</h6>   
                   </div>
-                  <div class="col-sm-2">
+                  <div class="col-sm-5 text-right">
+                    @if (Auth::user()->accesoRuta('/paciente/historia/clinica'))
+                      <a href="{{ route('paciente.imprimirHistorial', ['id' => $paciente->id]) }}" target="_blank" class="btn btn-warning" style="padding: 8px 16px; margin-right: 6px;" title="Imprimir historial completo en PDF">
+                        <i class="fa fa-print" aria-hidden="true"></i> Imprimir Completo
+                      </a>
+                    @endif
                     @isset($consulta)
                       @if ($consulta->estado_consulta != 'TERMINADA')
-                        <button class="btn btn-primary" id="addNewRegistro" data-toggle="modal" data-target="#addNewRegistroModal"> 
-                          
-                            Registrar Consulta
-                          
+                        <button class="btn btn-primary" style="padding: 8px 16px;" id="addNewRegistro" data-toggle="modal" data-target="#addNewRegistroModal"> 
+                          Registrar Consulta
                         </button>
                         @include('modals.RegistroModals')  
                       @endif
-                        
                     @endisset
                   </div>
                 </div>
