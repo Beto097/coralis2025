@@ -7,6 +7,73 @@
 @section('css')    
     @include('scripts.validaciones')
     @include('scripts.menorEdad')
+    <style>
+        /* Ajuste de tabla de pacientes: ordenada, compacta y sin scroll horizontal en escritorio */
+        #datable_1.table {
+            width: 100% !important;
+            margin-bottom: 10px;
+        }
+
+        #datable_1.table > thead > tr > th {
+            padding: 10px 18px 10px 10px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        #datable_1.table > thead > tr > th:last-child {
+            padding: 10px 8px;
+        }
+
+        #datable_1.table > tbody > tr > td,
+        #datable_1.table > tfoot > tr > th {
+            padding: 9px 10px;
+            vertical-align: middle;
+        }
+
+        #datable_1.table .col-nowrap {
+            white-space: nowrap;
+        }
+
+        #datable_1.table .col-nombre {
+            word-break: break-word;
+            white-space: normal;
+        }
+
+        #datable_1.table .col-acciones {
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        /* Botones de acción compactos en una sola línea (sobreescribe .btn.btn-sm de style.css) */
+        #datable_1.table .btn.btn-sm.btnIcono {
+            padding: 5px 8px;
+            margin: 0 2px;
+            min-width: 30px;
+            height: 28px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+        }
+
+        #datable_1.table .btn.btn-sm.btnIcono i {
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        #datable_1.table .label {
+            display: inline-block;
+            min-width: 68px;
+            padding: 4px 8px;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .pacientes-search-row {
+            margin-bottom: 15px;
+        }
+    </style>
 @endsection
 
 @section('script')
@@ -88,16 +155,16 @@
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="table-wrap">
+                            <div class="row pacientes-search-row">
+                                <div class="col-sm-5 col-md-4">
+                                    <input type="text" id="customSearch" class="form-control" placeholder="Buscar paciente...">
+                                </div>
+                                <div class="col-sm-3 col-md-2">
+                                    <button id="customSearchBtn" class="btn btn-primary">Buscar</button>
+                                </div>
+                            </div>
                             <div class="table-responsive">
-                                <div class="row" style="margin-bottom: 15px;">
-                                    <div class="col-md-4">
-                                        <input type="text" id="customSearch" class="form-control" placeholder="Buscar paciente...">
-                                    </div>
-                                    <div class="col-md-2">
-                                        <button id="customSearchBtn" class="btn btn-primary">Buscar</button>
-                                    </div>
-                                    </div>
-                                <table id="datable_1" class="table table-hover display  pb-30" cellspacing="0"  style="width:100%">
+                                <table id="datable_1" class="table table-hover display" cellspacing="0" style="width:100%">
                                     <thead>
                                         <tr>
                                             <th>ID</th>
@@ -105,7 +172,7 @@
                                             <th>Nombre</th>
                                             <th>Sexo</th>
                                             <th>Edad</th>
-                                            <th>Telefono</th>
+                                            <th>Teléfono</th>
                                             <!--<th>Email</th>-->
                                             <th>Acciones</th>
                                         </tr>
@@ -144,7 +211,7 @@
                                                 @endif  
                                                 @if (Auth::user()->accesoRuta('/paciente/update')) 
                                                     {{-- <a class="btn btn-success btn-sm " title="Modificar paciente" href="{{route('paciente.update', ['id'=> $fila->id] )}}" class=""><i id="iconoBoton" class="fas fa-user-edit"></i></a> --}}
-                                                    <button type="button" class="btn btn-success btn-sm btnIcono " id="editPaciente"                
+                                                    <button type="button" title="Editar paciente" class="btn btn-success btn-sm btnIcono " id="editPaciente"                
                                                         data-toggle="modal" data-target="#editarPacienteModal{{$fila->id}}">
                                                         <i class="fa fa-edit"></i>
                                                     </button>
@@ -179,7 +246,7 @@
                                             <th>Nombre</th>
                                             <th>Sexo</th>
                                             <th>Edad</th>
-                                            <th>Telefono</th>
+                                            <th>Teléfono</th>
                                             <!--<th>Email</th>-->
                                             <th>Acciones</th>
                                         </tr>
@@ -197,14 +264,15 @@
 @section('ordenarTabla')
 
     ,"order": [[0,'desc']]
-     ,"columns": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      { "width": "20%" }
+    ,"autoWidth": false
+    ,"columns": [
+      { "width": "6%", "className": "text-center col-nowrap" },
+      { "width": "13%", "className": "col-nowrap" },
+      { "width": "34%", "className": "col-nombre" },
+      { "width": "10%", "className": "text-center col-nowrap" },
+      { "width": "9%", "className": "text-center col-nowrap" },
+      { "width": "12%", "className": "text-center col-nowrap" },
+      { "width": "16%", "orderable": false, "searchable": false, "className": "text-center col-acciones" }
     ],
     "pageLength": 15,
     lengthMenu: [15, 30, 50, 100]

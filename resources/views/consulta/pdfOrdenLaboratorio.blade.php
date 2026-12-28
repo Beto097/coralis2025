@@ -44,7 +44,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-image: url('{{ public_path('img/MembreteOrdenLab.png') }}');
+      background-image: url('{{ \App\Models\ConfiguracionSucursal::rutaPublica('papeleria_orden_lab', $consulta->sucursal_id ?? null) }}');
       background-size: 50% auto; /* Ajustar imagen a todo el ancho */
       background-repeat: no-repeat;
       background-position: left center; /* Posicionar a la izquierda */

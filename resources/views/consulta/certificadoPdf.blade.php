@@ -24,7 +24,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-image: url('img/Certificado.png');
+      background-image: url('{{ \App\Models\ConfiguracionSucursal::rutaPublica('papeleria_certificado', $consulta->sucursal_id ?? null) }}');
       background-size:98%; /* O "contain", depende de lo que quieras */
       background-repeat: no-repeat;
       background-position: top center;

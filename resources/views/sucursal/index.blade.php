@@ -67,6 +67,11 @@
                                                         </button>
                                                         @include('modals.editarSucursalModals')
                                                     @endif
+                                                    @if (Auth::user()->accesoRuta('/sucursal/personalizacion') || Auth::user()->accesoRuta('/sucursal/update'))
+                                                        <a class="btn btn-primary btn-sm" title="Apariencia, colores y logos" href="{{ route('sucursal.personalizacion.edit', ['id' => $fila->id]) }}">
+                                                            <i class="fa fa-paint-brush"></i>
+                                                        </a>
+                                                    @endif
                                                     @if (Auth::user()->accesoRuta('/sucursal/delete'))  
                                                         
                                                         @if($fila->estado_sucursal == 1)                                        

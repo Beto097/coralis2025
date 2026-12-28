@@ -36,7 +36,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-image: url('{{ public_path('img/MembreteReceta.png') }}');
+      background-image: url('{{ \App\Models\ConfiguracionSucursal::rutaPublica('papeleria_receta', $consulta->sucursal_id ?? null) }}');
       background-size:contain;
       background-repeat: no-repeat;
       background-position: center center;

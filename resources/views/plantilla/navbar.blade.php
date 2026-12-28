@@ -3,8 +3,8 @@
         <div class="nav-header pull-left">
             <div class="logo-wrap">
                 <a href="{{route('index')}}">
-                    <img class="brand-img"  src="{{asset('img/logo15.png')}}" alt="brand"/> 
-                    <img class="brand-img1" src="{{asset('img/logo11.png')}}"/>
+                    <img class="brand-img" src="{{ \App\Models\ConfiguracionSucursal::urlPublica('logo_icono') }}" alt="brand"/> 
+                    <img class="brand-img1" src="{{ \App\Models\ConfiguracionSucursal::urlPublica('logo_app') }}" alt="logo"/>
                 </a>
             </div>
         </div>	

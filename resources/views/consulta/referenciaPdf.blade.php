@@ -24,7 +24,7 @@
     body {
       margin: 0;
       padding: 0;      
-      background-image: url('{{ public_path('img/ReferenciaV2.1.png') }}'); 
+      background-image: url('{{ \App\Models\ConfiguracionSucursal::rutaPublica('papeleria_referencia', $consulta->sucursal_id ?? null) }}'); 
       background-size: 22in 17in; /* Tamaño exacto sin escalado */
       background-repeat: no-repeat;
       background-position: 0 0; /* Posición exacta sin centrar */
